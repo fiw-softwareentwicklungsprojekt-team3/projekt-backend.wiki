@@ -1,0 +1,1 @@
+Willkommen im Wiki! Hier geht es zur [Grob-Architektur](Grob Architektur).
