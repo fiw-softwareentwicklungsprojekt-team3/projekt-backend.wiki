@@ -54,6 +54,7 @@ Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses
 | `errors` | Array | nein | Nur bei Validierungsfehlern: Liste mit `field` und `message` pro ungültigem Feld | siehe unten |
 
 <h4 dir="ltr">Beispiel</h4>
+```json
 {
   "timestamp": "2026-10-15T09:00:00Z",
   "status": 404,
@@ -61,6 +62,7 @@ Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses
   "message": "Modul mit der ID 42 wurde nicht gefunden.",
   "path": "/api/modules/42"
 }
+```
 
 ## 5. Praxis-Beispiel: Ressourcen anlegen und abrufen (Module)
 
