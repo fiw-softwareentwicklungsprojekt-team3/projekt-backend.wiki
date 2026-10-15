@@ -19,15 +19,16 @@ Wir nutzen die folgenden Methoden für unsere Ressourcen:
 Unsere API antwortet zielgerichtet mit diesen Statuscodes:
 
 **Erfolgreich:**
-* **200 OK:** [Erklärung einfügen]
-* **201 Created:** [Erklärung einfügen]
+* **200 OK:** Die Anfrage war erfolgreich, zum Beispiel beim Abrufen oder Ändern von Daten.
+* **201 Created:** Eine neue Ressource wurde erfolgreich erstellt.
 
 **Client-Fehler:**
-* **400 Bad Request:** [Erklärung einfügen, z. B. bei Validierungsfehlern]
-* **401 Unauthorized:** [Erklärung einfügen, z. B. fehlender Login]
-* **403 Forbidden:** [Erklärung einfügen, z. B. falsche Rolle (Studierende vs. Prof)]
-* **404 Not Found:** [Erklärung einfügen, z. B. gesuchte ID existiert nicht]
-* **409 Conflict:** [Erklärung einfügen, z. B. Voraussetzung für Modul nicht erfüllt]
+* **400 Bad Request:** Die Anfrage enthält ungültige Daten, zum Beispiel eine negative Note.
+* **401 Unauthorized:** Eine gültige Anmeldung fehlt oder ist ungültig.
+* **403 Forbidden:** Die Person ist angemeldet, hat aber keine Berechtigung für die angeforderte Aktion.
+* **404 Not Found:** Die angefragte Ressource wurde nicht gefunden.
+* **409 Conflict:** Die Anfrage steht im Konflikt mit dem bestehenden Datenzustand oder einer fachlichen Regel, zum Beispiel einer nicht     
+                    erfüllten Modulvoraussetzung.
 
 ## 4. Einheitliches Fehlerformat (JSON)
 Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses immer gleich aus. 
