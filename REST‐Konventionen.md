@@ -53,6 +53,15 @@ Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses
 | `path` | String | ja | Pfad der Anfrage, die den Fehler ausgelöst hat (ohne Host) | `"/api/modules/42/grades"` |
 | `errors` | Array | nein | Nur bei Validierungsfehlern: Liste mit `field` und `message` pro ungültigem Feld | siehe unten |
 
+<h4 dir="ltr">Beispiel</h4>
+{
+  "timestamp": "2026-10-15T09:00:00Z",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Modul mit der ID 42 wurde nicht gefunden.",
+  "path": "/api/modules/42"
+}
+
 ## 5. Praxis-Beispiel: Ressourcen anlegen und abrufen (Module)
 
 Definition für die Kommunikation zwischen Frontend und Backend.
