@@ -42,6 +42,18 @@ Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses
   "path": "/api/modules/42/grades"
 }
 ```
+<h4 dir="ltr">Legende</h4>
+
+<div dir="ltr">
+Feld | Typ | Pflicht | Beschreibung | Beispiel
+-- | -- | -- | -- | --
+timestamp | String (ISO 8601, UTC) | ja | Zeitpunkt, an dem der Fehler aufgetreten ist | "2026-10-15T09:00:00Z"
+status | Integer | ja | HTTP-Statuscode (identisch mit dem Status der Response) | 400
+error | String | ja | Standard-Bezeichnung des HTTP-Statuscodes | "Bad Request"
+message | String | ja | Verständliche Fehlerbeschreibung auf Deutsch, kann direkt im Frontend angezeigt werden | "Die eingegebene Note darf nicht negativ sein."
+path | String | ja | Pfad der Anfrage, die den Fehler ausgelöst hat (ohne Host) | "/api/modules/42/grades"
+errors | Array | nein | Nur bei Validierungsfehlern: Liste mit field und message pro ungültigem Feld | siehe unten
+</div>
 
 ## 5. Praxis-Beispiel: Ressourcen anlegen und abrufen (Module)
 
