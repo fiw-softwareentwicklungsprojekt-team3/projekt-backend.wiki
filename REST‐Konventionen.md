@@ -39,6 +39,7 @@ Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses
   "status": 400,
   "error": "Bad Request",
   "message": "Die eingegebene Note darf nicht negativ sein."
+  "path": "/api/modules/42/grades"
 }
 ```
 
