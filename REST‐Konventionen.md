@@ -10,10 +10,10 @@ Diese Seite definiert die gemeinsamen Standards für unsere Client-Server-Kommun
 
 ## 2. HTTP-Methoden
 Wir nutzen die folgenden Methoden für unsere Ressourcen:
-* **GET:** [Team-Aufgabe: Hier kurze Erklärung eintragen, wofür GET genutzt wird und ob es Daten verändert]
-* **POST:** [Team-Aufgabe: Hier eintragen, wofür POST genutzt wird]
-* **PUT / PATCH:** [Team-Aufgabe: Hier eintragen, was der Unterschied zwischen PUT und PATCH ist]
-* **DELETE:** [Team-Aufgabe: Hier eintragen, wofür DELETE genutzt wird]
+* **GET:** [Wird genutzt, um Ressourcen vom Server abzurufen. Es ist eine "sichere" Methode, da sie keine Daten auf dem Server verändert.]
+* **POST:** [Wird genutzt, um eine neue Ressource auf dem Server zu erstellen (z. B. einen neuen Studierenden anlegen)]
+* **PUT / PATCH:** [PUT ersetzt eine komplette Ressource mit neuen Daten. PATCH aktualisiert nur Teile einer bestehenden Ressource (partielles Update).]
+* **DELETE:** [Wird genutzt, um eine bestehende Ressource vom Server zu löschen.]
 
 ## 3. HTTP Statuscodes
 Unsere API antwortet zielgerichtet mit diesen Statuscodes:
