@@ -44,8 +44,6 @@ Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses
 ```
 <h4 dir="ltr">Legende</h4>
 
-#### Legende
-
 | Feld | Typ | Pflicht | Beschreibung | Beispiel |
 |---|---|---|---|---|
 | `timestamp` | String (ISO 8601, UTC) | ja | Zeitpunkt, an dem der Fehler aufgetreten ist | `"2026-10-15T09:00:00Z"` |
