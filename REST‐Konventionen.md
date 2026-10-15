@@ -4,7 +4,7 @@ Diese Seite definiert die gemeinsamen Standards für unsere Client-Server-Kommun
 
 ## 1. Generelle Konventionen
 * **Basis-Pfad:** Alle Endpunkte beginnen mit dem Präfix `/api`.
-* **Naming (Ressourcen):** Ressourcen werden grundsätzlich im **Plural** auf Englisch geschrieben.*
+* **Naming (Ressourcen):** Ressourcen werden grundsätzlich im **Plural** auf Englisch geschrieben.
 * **Datenformat:** Der Austausch von Daten (Request und Response) erfolgt immer als `application/json`.
 * **Einheitliches Fehlerformat:** Tritt ein Fehler auf, antwortet die API mit einer standardisierten JSON-Struktur (siehe unten).
 
