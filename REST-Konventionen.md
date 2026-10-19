@@ -1,0 +1,82 @@
+# REST-Konventionen
+
+Diese Seite definiert die gemeinsamen Standards für unsere Client-Server-Kommunikation. Die generelle Architektur und Paketstruktur ist in der [Architektur-Dokumentation](https://github.com/fiw-softwareentwicklungsprojekt-team3/projekt-backend/wiki/Grob-Architektur) beschrieben.
+
+## 1. Generelle Konventionen
+* **Basis-Pfad:** Alle Endpunkte beginnen mit dem Präfix `/api`.
+* **Naming (Ressourcen):** Ressourcen werden grundsätzlich im **Plural** auf Englisch geschrieben.
+* **Datenformat:** Der Austausch von Daten (Request und Response) erfolgt immer als `application/json`.
+* **Einheitliches Fehlerformat:** Tritt ein Fehler auf, antwortet die API mit einer standardisierten JSON-Struktur (siehe unten).
+
+## 2. HTTP-Methoden
+Wir nutzen die folgenden Methoden für unsere Ressourcen:
+* **GET:** Wird genutzt, um Ressourcen vom Server abzurufen. Es ist eine "sichere" Methode, da sie keine Daten auf dem Server verändert.
+* **POST:** Wird genutzt, um eine neue Ressource auf dem Server zu erstellen (z. B. einen neuen Studierenden anlegen).
+* **PUT / PATCH:** PUT ersetzt eine komplette Ressource mit neuen Daten. PATCH aktualisiert nur Teile einer bestehenden Ressource (partielles Update).
+* **DELETE:** Wird genutzt, um eine bestehende Ressource vom Server zu löschen.
+
+## 3. HTTP Statuscodes
+Unsere API antwortet zielgerichtet mit diesen Statuscodes:
+
+**Erfolgreich:**
+* **200 OK:** Die Anfrage war erfolgreich, zum Beispiel beim Abrufen oder Ändern von Daten.
+* **201 Created:** Eine neue Ressource wurde erfolgreich erstellt.
+
+**Client-Fehler:**
+* **400 Bad Request:** Die Anfrage enthält ungültige Daten, zum Beispiel eine negative Note.
+* **401 Unauthorized:** Eine gültige Anmeldung fehlt oder ist ungültig.
+* **403 Forbidden:** Die Person ist angemeldet, hat aber keine Berechtigung für die angeforderte Aktion.
+* **404 Not Found:** Die angefragte Ressource wurde nicht gefunden.
+* **409 Conflict:** Die Anfrage steht im Konflikt mit dem bestehenden Datenzustand oder einer fachlichen Regel, zum Beispiel einer nicht     
+                    erfüllten Modulvoraussetzung.
+
+## 4. Einheitliches Fehlerformat (JSON)
+Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses immer gleich aus. 
+*[Team-Aufgabe: Dieses Beispiel überprüfen und die Felder ggf. anpassen]*
+```json
+{
+  "timestamp": "2026-10-15T09:00:00Z",
+  "status": 400,
+  "error": "Bad Request",
+  "message": "Die eingegebene Note darf nicht negativ sein."
+  "path": "/api/modules/42/grades"
+}
+```
+<h4 dir="ltr">Legende</h4>
+
+| Feld | Typ | Pflicht | Beschreibung | Beispiel |
+|---|---|---|---|---|
+| `timestamp` | String (ISO 8601, UTC) | ja | Zeitpunkt, an dem der Fehler aufgetreten ist | `"2026-10-15T09:00:00Z"` |
+| `status` | Integer | ja | HTTP-Statuscode (identisch mit dem Status der Response) | `400` |
+| `error` | String | ja | Standard-Bezeichnung des HTTP-Statuscodes | `"Bad Request"` |
+| `message` | String | ja | Verständliche Fehlerbeschreibung auf Deutsch, kann direkt im Frontend angezeigt werden | `"Die eingegebene Note darf nicht negativ sein."` |
+| `path` | String | ja | Pfad der Anfrage, die den Fehler ausgelöst hat (ohne Host) | `"/api/modules/42/grades"` |
+| `errors` | Array | nein | Nur bei Validierungsfehlern: Liste mit `field` und `message` pro ungültigem Feld | siehe unten |
+
+<h4 dir="ltr">Beispiel</h4>
+
+```json
+{
+  "timestamp": "2026-10-15T09:00:00Z",
+  "status": 404,
+  "error": "Not Found",
+  "message": "Modul mit der ID 42 wurde nicht gefunden.",
+  "path": "/api/modules/42"
+}
+```
+
+
+## 5. Praxis-Beispiel: Ressourcen anlegen und abrufen (Module)
+
+Definition für die Kommunikation zwischen Frontend und Backend.
+
+### 5.1 Ein Modul abrufen (GET)
+**Request:**
+Frontend sendet einen HTTP GET Request an den Endpunkt.
+
+[Beispiel einfügen]
+
+**Response (Erfolgsfall - 200 OK):**
+Das Backend antwortet mit den Details des Moduls im JSON-Format.
+
+
