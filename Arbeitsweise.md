@@ -7,7 +7,7 @@ GitHub Project mit den Spalten:
 **Backlog → To-Do → In Progress → Ready for Review → Done**
 
 - Jedes Ticket hat eine Story („Als … möchte ich …, damit …“) und Akzeptanzkriterien als Checkliste
-- Aufgaben, die jede Person selbst erledigt (z. B. Einarbeitung), bekommen ein Parent-Ticket mit einem Sub-Issue pro Person
+- Aufgaben, die jede Person selbst erledigt (z. B. Einarbeitung), bekommen ein Parent-Ticket (Epic) mit einem Sub-Issue pro Person
 - Ein Ticket muss in einem Sprint fertig werden können, sonst wird es geteilt
 - Bugs werden sowohl von Entwicklern als auch von Produktmanagern erstellt
 
