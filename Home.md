@@ -29,7 +29,7 @@ Softwareentwicklungsprojekt (B34), WiSe 2026/27.
 - [[REST-Konventionen]]
 - [[Datenmodell]]
 - [[Datenbank und HTW-Server]]
-- [[Entscheidungen]]
+
 
 **Sonstiges**
 - [[Ressourcen]]
