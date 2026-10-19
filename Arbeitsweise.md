@@ -4,7 +4,7 @@
 
 GitHub Project mit den Spalten:
 
-**Backlog → Sprint Backlog → In Progress → Ready for Review → Done**
+**Backlog → To-Do → In Progress → Ready for Review → Done**
 
 - Jedes Ticket hat eine Story („Als … möchte ich …, damit …“) und Akzeptanzkriterien als Checkliste
 - Aufgaben, die jede Person selbst erledigt (z. B. Einarbeitung), bekommen ein Parent-Ticket mit einem Sub-Issue pro Person
