@@ -22,7 +22,7 @@ Umgesetzt in den Flyway-Migrationen unter
 
 ## Wichtige Regeln
 
-- Tabellen und Spalten heißen deutsch, Pakete und API-Pfade englisch (siehe [[Entscheidungen]])
+- Tabellen und Spalten heißen deutsch, Pakete und API-Pfade englisch 
 - Plan und Leistungen gehören zu `studierende`, nicht zu `nutzende`: Professor_innen haben keinen Plan
 - Erlaubte Noten: 1,0 / 1,3 / … / 4,0 / 5,0
 - Semester werden nie über ihre ID verglichen, sondern über Jahr und WS/SS
