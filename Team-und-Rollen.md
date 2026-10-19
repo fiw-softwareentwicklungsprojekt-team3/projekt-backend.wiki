@@ -8,7 +8,7 @@
 | Sofiia Velykokhatska | @sofi-velykokhatska | Scrum Master |
 | Rawan Alhussin | @RaWaN-2003-A | Developer |
 | Jaqueline Kanies| @s0564632 | Developer |
-| Patrizia Zabel | @Messingaeffchen | Developer |
+| Patricia Zabel | @Messingaeffchen | Developer |
 
 **Betreuende:** Prof. Dr. J. Freiheit, Prof. Dr. H. Mihaljevic, Prof. Dr. J. Kristan
 **Konfliktmanagement / Projektmanagement:** G. Gashi
@@ -17,7 +17,7 @@
 
 - **Product Owner:** pflegt das Backlog, formuliert Stories und Akzeptanzkriterien, priorisiert, nimmt Ergebnisse ab
 - **Scrum Master:** moderiert Planning, Review und Retro, achtet auf den Prozess, räumt Hindernisse aus dem Weg
-- **Developer:** setzen die Tickets um, reviewen gegenseitig ihre Pull Requests
+- **Developer:** reviewen Tickets von einem technischen Standpunkt (Ergänzen und/oder Ändern in Absprache), setzen die Tickets um, reviewen gegenseitig ihre Pull Requests
 
 ## Working Agreement
 
@@ -25,7 +25,7 @@
 - **Eigene Arbeitszeit:** ca. 10 Stunden pro Woche zusätzlich
 - **Kommunikation:** Matrix-Gruppe, Antwort innerhalb von 24h an Werktagen
 - **Tickets:** wer ein Ticket nimmt, trägt sich ein und hält den Status im Board aktuell
-- **Reviews:** jeder PR braucht ein Review von einer anderen Person, offene Reviews werden innerhalb von 48h bearbeitet
+- **Reviews:** jeder PR braucht eine Review von einer anderen Person, offene Reviews werden innerhalb von 48h bearbeitet
 
 
 ## Umgang mit Konflikten
