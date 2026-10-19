@@ -60,6 +60,8 @@ Gilt für `projekt-backend` und `projekt-frontend` (Settings → Rules → Rules
 - [x] Kein Force-Push und kein Löschen von `main`
 - [x] Erlaubte Merge-Methode: **Squash and merge**
 - [x] Branches werden nach dem Merge automatisch gelöscht
+- [x] Erfordert das Bestehen von Statusprüfungen
+- [x] Voraussetzen dass Branches vor dem Merge auf dem neuesten Stand sind
 
 ## Termine
 
