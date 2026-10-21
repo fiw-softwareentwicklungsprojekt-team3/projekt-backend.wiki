@@ -134,3 +134,61 @@ Der Request-Body ist ungültig, z. B. fehlt ein Pflichtfeld oder `ects` ist kein
 **Response (409 Conflict):**
 Beim Anlegen existiert schon ein Modul mit diesem `code`.
 
+### 5.4 Eine:n Studierende:n abrufen (GET)
+**Request:**
+Frontend sendet einen HTTP GET Request an den Endpunkt, mit der ID der/des Studierenden in der URL.
+
+```http
+GET /api/studierende/42
+Accept: application/json
+```
+
+**Response (Erfolgsfall - 200 OK):**
+Das Backend antwortet mit den Stammdaten der/des Studierenden im JSON-Format.
+
+```json
+{
+  "id": 42,
+  "vorname": "Lena",
+  "nachname": "Schmidt",
+  "studiengang": "Informatik und Wirtschaft",
+  "fachsemester": 3
+}
+```
+
+### 5.5 Leistungen einer/eines Studierenden abrufen (GET)
+**Request:**
+Frontend sendet einen HTTP GET Request, um alle Modul-Leistungen dieser Person zu bekommen (z. B. für die Notenübersicht).
+
+```http
+GET /api/studierende/42/leistungen
+Accept: application/json
+```
+
+**Response (Erfolgsfall - 200 OK):**
+Das Backend antwortet mit einer Liste der Leistungen im JSON-Format. Pro Modul gibt es genau einen Eintrag.
+
+```json
+[
+  {
+    "modulCode": "B7",
+    "note": 1.7,
+    "status": "BESTANDEN",
+    "anzahlVersuche": 1
+  },
+  {
+    "modulCode": "B12",
+    "note": 5.0,
+    "status": "NICHT_BESTANDEN",
+    "anzahlVersuche": 2
+  }
+]
+```
+
+**Hinweise:**
+- Pro Studierende:r und Modul gibt es nur **einen** Eintrag. Bei einer Wiederholung wird dieser Eintrag aktualisiert (`anzahlVersuche` geht hoch, `note` und `status` werden überschrieben).
+- Ein nicht bestandenes Modul hat `note: 5.0` (nicht `null`).
+
+**Response (404 Not Found):**
+Es gibt keine:n Studierende:n mit dieser ID.
+
