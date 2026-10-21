@@ -74,9 +74,63 @@ Definition für die Kommunikation zwischen Frontend und Backend.
 **Request:**
 Frontend sendet einen HTTP GET Request an den Endpunkt.
 
-[Beispiel einfügen]
+```http
+GET /api/module/B12
+Accept: application/json
+```
 
 **Response (Erfolgsfall - 200 OK):**
 Das Backend antwortet mit den Details des Moduls im JSON-Format.
 
+```json
+{
+  "code": "B12",
+  "name": "Software Engineering",
+  "ects": 5,
+  "semester": 4
+}
+```
+
+### 5.2 Ein Modul anlegen (POST)
+**Request:**
+Frontend sendet einen HTTP POST Request an den Endpunkt. Die Daten des neuen Moduls stehen als JSON im Body.
+
+```http
+POST /api/module
+Content-Type: application/json
+
+{
+  "code": "B12",
+  "name": "Software Engineering",
+  "ects": 5,
+  "semester": 4
+}
+```
+
+**Response (Erfolgsfall - 201 Created):**
+Das Backend speichert das Modul und antwortet mit dem angelegten Modul im JSON-Format. Im `Location`-Header steht die URL, unter der das Modul ab jetzt abrufbar ist.
+
+```http
+HTTP/1.1 201 Created
+Location: /api/module/B12
+```
+
+```json
+{
+  "code": "B12",
+  "name": "Software Engineering",
+  "ects": 5,
+  "semester": 4
+}
+```
+
+### 5.3 Fehlerfälle
+**Response (404 Not Found):**
+Das angefragte Modul existiert nicht (z. B. `GET /api/module/XYZ`).
+
+**Response (400 Bad Request):**
+Der Request-Body ist ungültig, z. B. fehlt ein Pflichtfeld oder `ects` ist keine Zahl.
+
+**Response (409 Conflict):**
+Beim Anlegen existiert schon ein Modul mit diesem `code`.
 
