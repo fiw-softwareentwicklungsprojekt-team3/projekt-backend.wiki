@@ -3,7 +3,6 @@
 ## Board
 
 GitHub Project mit den Spalten:
-
 **Backlog → To-Do → In Progress → Ready for Review → Done**
 
 - Jedes Ticket hat eine Story („Als … möchte ich …, damit …“) und Akzeptanzkriterien als Checkliste
@@ -11,57 +10,76 @@ GitHub Project mit den Spalten:
 - Ein Ticket muss in einem Sprint fertig werden können, sonst wird es geteilt
 - Bugs werden sowohl von Entwicklern als auch von Produktmanagern erstellt
 
+---
+
 ## Definition of Done
 
 Ein Ticket ist **Done**, wenn:
 
 - [ ] alle Akzeptanzkriterien erfüllt sind
-- [ ] der Code per Pull Request von mindestens einer anderen Person reviewt wurde
-- [ ] `./mvnw test` lokal grün ist
-- [ ] neue Endpunkte in Swagger/OpenAPI sichtbar und beschrieben sind
-- [ ] öffentliche Klassen und Methoden JavaDoc haben
+- [ ] Tests lokal und in der GitHub Actions CI grün sind
+- [ ] neue Endpunkte in Swagger/OpenAPI sichtbar und beschrieben sind *(nur Backend)*
+- [ ] öffentliche Klassen und Methoden JavaDoc haben *(nur Backend)*
 - [ ] betroffene Doku (README, `docs/`, Wiki) aktualisiert ist
-- [ ] der PR in `main` gemergt ist und das Ticket verknüpft (`Closes #…`)
+- [ ] der PR per **Squash and merge** in `main` gemergt und das Ticket verknüpft ist (`Closes #…`)
 
-## Git
+---
 
-**Branches**
+## Git & Branches
+
+**Branch-Namen**
 - `feature/<ticket>-<kurzbeschreibung>`, z. B. `feature/E1.2-flyway`
 - `fix/<kurzbeschreibung>`, z. B. `fix/env-example`
-- `main` ist geschützt: Änderungen nur über Pull Requests
+- `chore/<ticket>-<kurzbeschreibung>`, z. B. `chore/E1.1-frontend-ci`
 
 **Commits**
 - Format: `<Ticket>: <was wurde gemacht>`, z. B. `E1.2: V1 Tabellen für Nutzende und Leistungen`
-- Kleine Commits mit einer Sache pro Commit
+- Kleine Commits mit einer logischen Sache pro Commit
 - Git-Identität: Vor- und Nachname, HTW-E-Mail-Adresse
 
-## Pull Requests
+---
 
-1. Früh als **Draft PR** öffnen, Ticket verknüpfen (`Closes #<nr>`)
-2. Vor „Ready for Review“: `main` in den Branch holen (`git pull origin main`) und `./mvnw test` laufen lassen
-3. Eine andere Person reviewt: „Request changes“ für Pflichtänderungen, optionale Hinweise als Kommentar
-4. Mergen mit **Squash and merge** und sauberer Commit-Nachricht
-5. Hat sich `main` inzwischen geändert: Branch aktualisieren, Tests erneut laufen lassen, dann mergen
+## Pull-Request-Workflow
+
+1. Früh als **Draft PR** öffnen und Ticket verknüpfen (`Closes #<nr>`)
+2. Vor „Ready for Review“: `main` in den Branch holen und lokal testen
+3. Code-Review: Mindestens eine Person prüft („Request changes“ für Pflichtänderungen, Kommentare für optionale Hinweise)
+4. Nach erfolgreichem Review und grünem CI-Check: **Squash and merge**
+
+---
+
+## Repository-Regeln & CI-Checks
+
+Gilt für `projekt-backend` und `projekt-frontend` (Settings → Rules → Rulesets):
+
+#### 1. Automatisierte Statusprüfungen (GitHub Actions)
+Jeder Push und PR wird automatisch geprüft. Der jeweilige Check ist Pflicht vor dem Merge:
+
+| Repository | Pflicht-Check | Was wird geprüft? | Lokaler Befehl |
+|---|---|---|---|
+| **`projekt-backend`** | `backend` | Java 21, Maven-Build, Tests via Testcontainers (PostgreSQL), Flyway, JaCoCo | `./mvnw test` |
+| **`projekt-frontend`** | `frontend` | Node.js 24, saubere Installation via `npm ci`, Angular-Build, Vitest/jsdom (headless) | `npm test -- --watch=false` |
+
+#### 2. Schutz des `main`-Branches (Branch Protection)
+- [x] Kein direkter Push auf `main` (Änderungen ausschließlich via PR)
+- [x] Kein Force-Push und kein Löschen von `main`
+- [x] Mindestens **1 Approval** (Review) vor dem Merge
+- [x] Neue Commits nach einem Approval erfordern ein erneutes Review
+- [x] Alle Review-Kommentare müssen aufgelöst sein (*Conversation resolution*)
+- [x] Branches müssen vor dem Merge auf dem aktuellen Stand von `main` sein
+- [x] Erfordert das Bestehen der jeweiligen Statusprüfung (`backend` bzw. `frontend`)
+- [x] Erlaubte Merge-Methode: **Squash and merge**
+- [x] Feature-Branches werden nach dem Merge automatisch gelöscht
+
+---
 
 ## Datenbank-Migrationen
 
 - Eine gemergte Migration wird **nie** geändert, Änderungen kommen als neue Datei (`V3__…`, `V4__…`)
-- Vor dem Anlegen einer neuen Migration im Team ansagen, wer welche Nummer nimmt
+- Vor dem Anlegen einer neuen Migration im Team abstimmen, wer welche Nummer nimmt
 - Details: [[Datenbank und HTW-Server]]
 
-## Repository-Regeln
-
-Gilt für `projekt-backend` und `projekt-frontend` (Settings → Rules → Rulesets):
-
-- [x] Kein direkter Push auf `main`, Änderungen nur per Pull Request
-- [x] Mindestens **1 Approval** von einer anderen Person vor dem Merge
-- [x] Neue Commits nach einem Approval erfordern ein neues Review
-- [x] Alle Review-Kommentare müssen aufgelöst sein (Conversation resolution)
-- [x] Kein Force-Push und kein Löschen von `main`
-- [x] Erlaubte Merge-Methode: **Squash and merge**
-- [x] Branches werden nach dem Merge automatisch gelöscht
-- [x] Erfordert das Bestehen von Statusprüfungen
-- [x] Voraussetzen dass Branches vor dem Merge auf dem neuesten Stand sind
+---
 
 ## Termine
 
