@@ -1,4 +1,4 @@
-**Studyplanner**
+**Studyplanner - Backend & Allgemeines**
 
 - [[Home]]
 
