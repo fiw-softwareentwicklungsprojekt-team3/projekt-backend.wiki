@@ -40,13 +40,3 @@ Softwareentwicklungsprojekt (B34), WiSe 2026/27.
 **Sonstiges**
 - [[Ressourcen]]
 - [[Glossar]]
-
-## Projekt lokal starten
-
-Kurzfassung, Details im [README](https://github.com/fiw-softwareentwicklungsprojekt-team3/projekt-backend#readme):
-
-```bash
-cp .env.example .env
-docker compose up -d
-./mvnw spring-boot:run
-```
