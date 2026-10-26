@@ -22,6 +22,8 @@ Ein Ticket ist **Done**, wenn:
 - [ ] öffentliche Klassen und Methoden JavaDoc haben *(nur Backend)*
 - [ ] betroffene Doku (README, `docs/`, Wiki) aktualisiert ist
 - [ ] der PR per **Squash and merge** in `main` gemergt und das Ticket verknüpft ist (`Closes #…`)
+- [ ] Für jede Story sind passende Tests vorhanden und erfolgreich.
+- [ ] Die Testabdeckung ist durch die Änderung nicht gesunken.
 
 ---
 
