@@ -32,13 +32,12 @@ Unsere API antwortet zielgerichtet mit diesen Statuscodes:
 
 ## 4. Einheitliches Fehlerformat (JSON)
 Damit das Frontend Fehler automatisiert verarbeiten kann, sehen Fehler-Responses immer gleich aus. 
-*[Team-Aufgabe: Dieses Beispiel überprüfen und die Felder ggf. anpassen]*
 ```json
 {
   "timestamp": "2026-10-15T09:00:00Z",
   "status": 400,
   "error": "Bad Request",
-  "message": "Die eingegebene Note darf nicht negativ sein."
+  "message": "Die eingegebene Note darf nicht negativ sein.",
   "path": "/api/modules/42/grades"
 }
 ```
