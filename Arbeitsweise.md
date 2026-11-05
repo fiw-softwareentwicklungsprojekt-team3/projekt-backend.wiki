@@ -33,6 +33,7 @@ Ein Ticket ist **Done**, wenn:
 - `feature/<ticket>-<kurzbeschreibung>`, z. B. `feature/E1.2-flyway`
 - `fix/<kurzbeschreibung>`, z. B. `fix/env-example`
 - `chore/<ticket>-<kurzbeschreibung>`, z. B. `chore/E1.1-frontend-ci`
+- `refactor/<ticket>-<kurzbeschreibung>`, z.B. `refactor/SemesterService.parse-aufteilen`
 
 **Commits**
 - Format: `<Ticket>: <was wurde gemacht>`, z. B. `E1.2: V1 Tabellen für Nutzende und Leistungen`
