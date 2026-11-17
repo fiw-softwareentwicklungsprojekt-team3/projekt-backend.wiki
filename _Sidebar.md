@@ -13,6 +13,7 @@
 - [[REST-Konventionen]]
 - [[Datenmodell]]
 - [[Datenbank und HTW-Server]]
+- [[Professor Registrierung]]
 
 
 **Sonstiges**
